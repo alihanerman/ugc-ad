@@ -1,0 +1,13 @@
+.env
+_cache/
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.png
+!docs/*.png
+skills/ugc-ad/fonts/
+timeline.json
+*.markers.json
+.DS_Store
+__pycache__/

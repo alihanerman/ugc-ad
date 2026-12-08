@@ -1,0 +1,7 @@
+{
+  "name": "ugc-ad",
+  "version": "0.1.0",
+  "description": "Make a 20-30 s vertical UGC-style app ad with Claude: brief and hooks, talking-avatar script, real app recordings, music and SFX, scripted edit, measurement and critique.",
+  "license": "MIT",
+  "keywords": ["video", "ads", "ugc", "marketing", "ffmpeg"]
+}

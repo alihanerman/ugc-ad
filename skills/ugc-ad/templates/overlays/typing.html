@@ -1,0 +1,7 @@
+<!-- Overlay for a screen shot: types TEXT into a white box drawn over the app's input field. Set the box position
+     to match your recording, and overlay_dur in film.toml to the shot length. -->
+<div style="position:absolute;left:40px;top:716px;width:640px;height:140px;background:#fff;border-radius:22px"></div>
+<div id=ty style="position:absolute;left:62px;top:738px;font-family:Inter;font-weight:600;font-size:30px;color:#1B141A"></div>
+<div class=tt data-in="0.3" style="top:960px">now put it<br>anywhere</div>
+<script>window.scene=T=>{const s="Paris street at sunset",n=Math.max(0,Math.min(s.length,Math.floor((T-0.15)/0.05)));
+ document.getElementById('ty').textContent=s.slice(0,n)+(Math.floor(T*3)%2?'|':'')}</script>

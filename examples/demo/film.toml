@@ -1,0 +1,132 @@
+# One ad = one film.toml. Paths are relative to this file. Build: python3 <skill>/scripts/build.py film.toml
+# Times: "from"/"to" are seconds in the ACTOR clip (take them from timeline.py's cuts). They set the shot length,
+# even when the actor is not on screen, so the voice track stays in sync. "at" is the start time inside a recording.
+# Canvas is 720x1280 at 24 fps. Captions accept <br>.
+
+output = "demo.mp4"
+
+[brand]
+bg = "#1B141A"        # card background, chip text
+accent = "#E8B9A8"    # chips, grid highlight
+accent2 = "#B98A7A"   # second line of the end card
+muted = "#B9A8A3"     # CTA line
+
+[sources]             # name = path; shots refer to these names
+actor = "sources/actor.mp4"
+rec = "sources/rec-cfr.mp4"
+result = "sources/result.png"
+music = "sources/music.mp3"
+shutter = "sources/sfx-shutter.mp3"
+pop = "sources/sfx-pop.mp3"
+whoosh = "sources/sfx-whoosh.mp3"
+
+[grade]
+actor = "eq=contrast=1.08:saturation=1.15:brightness=0.01"
+screen = "eq=contrast=1.1:saturation=1.3:gamma=0.97,unsharp=5:5:0.5"
+
+[screen]
+vf = "scale=720:-2,crop=720:1280:0:200,setsar=1,fps=24"   # crop y=200 hides the status bar; tune per device
+
+[face]                 # corner bubble on screen_face shots: crop of the actor frame, then size/position
+crop = "440:440:40:170"
+size = 230
+x = 460
+y = 34
+
+# Shot types: actor | screen | screen_face | still | grid | end | html
+# Optional on any video shot: caption, caption_y, chip, pill, pill_y, pill_out, html (overlay file), overlay_dur
+
+[[shot]]
+name = "hook"
+type = "actor"
+from = 0.0
+to = 3.5
+caption = "can't pick a color?"
+caption_y = 930
+
+[[shot]]
+name = "step1"
+type = "screen_face"
+source = "rec"
+at = 13.0
+from = 3.5
+to = 5.2
+chip = "1 · FIRST STEP"
+caption = "do the first thing"
+caption_y = 600
+
+[[shot]]
+name = "wait"
+type = "screen"
+source = "rec"
+at = 46.0
+from = 5.2
+to = 6.9
+chip = "2 · THE RESULT"
+pill = "~1 min later"
+pill_out = 0.9
+overlay_dur = 1.7
+
+[[shot]]
+name = "result"
+type = "still"
+image = "result"
+from = 6.9
+to = 8.6
+caption = "see it on you"
+caption_y = 860
+
+[[shot]]
+name = "close"
+type = "actor"
+from = 8.6
+to = 10.6
+caption = "see it before<br>you buy it"
+caption_y = 930
+
+[[shot]]
+name = "grid"
+type = "grid"
+dur = 4.0
+title = "1, 2 or 3?"
+footer = "tell us in the comments"
+images = ["result", "result", "result"]   # or { image = "name", vf = "crop=...", grade = "screen" }
+
+[[shot]]
+name = "end"
+type = "end"
+dur = 2.5
+lines = ["SEE IT ON YOU", "BEFORE YOU BUY IT"]
+brand = "YOUR BRAND"
+cta = "Coming to iPhone. Follow for launch."
+
+[audio]
+voice = "actor"                 # the actor clip's own audio; plays until the last "to" (or voice_until)
+voice_gain = 1.4
+music = "music"
+music_drop = 9.6                # where the drop is inside the music file
+drop_at_shot = "result"         # ...lands at the start of this shot
+music_levels = [["hook", 0.22], ["grid", 0.85]]   # [shot, volume] steps: low under the voice, up after it
+lufs = -14
+
+[audio.sfx]
+shutter = { file = "shutter", gain = 0.4 }
+pop = { file = "pop", gain = 0.3 }
+whoosh = { file = "whoosh", gain = 0.45 }
+
+[[audio.cue]]                   # one per sound: which shot, seconds from that shot's start (negative = before)
+sfx = "shutter"
+shot = "step1"
+offset = 0.2
+[[audio.cue]]
+sfx = "whoosh"
+shot = "result"
+offset = -0.25
+[[audio.cue]]
+sfx = "whoosh"
+shot = "grid"
+offset = -0.3
+[[audio.cue]]
+sfx = "pop"
+shot = "grid"
+offset = 0.9

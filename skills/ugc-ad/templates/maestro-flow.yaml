@@ -1,0 +1,17 @@
+# Example Maestro flow for record-ios.sh. Each takeScreenshot becomes a marker (seconds from recording start)
+# you can use as "at" in film.toml. Docs: https://docs.maestro.dev
+appId: com.example.app
+---
+- launchApp
+- takeScreenshot: home
+- tapOn: "Add"
+- tapOn: "Photos"
+- tapOn:
+    index: 0
+- takeScreenshot: item-added
+- tapOn: "Try it on"
+- takeScreenshot: tap-try
+- extendedWaitUntil:
+    visible: "Keep"
+    timeout: 120000
+- takeScreenshot: result

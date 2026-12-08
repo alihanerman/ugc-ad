@@ -1,0 +1,11 @@
+{
+  "name": "ugc-ad",
+  "owner": { "name": "ugc-ad maintainers" },
+  "plugins": [
+    {
+      "name": "ugc-ad",
+      "source": "./",
+      "description": "Make a 20-30 s vertical UGC-style app ad with Claude."
+    }
+  ]
+}
